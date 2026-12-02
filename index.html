@@ -1,0 +1,268 @@
+﻿<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>לאור ההיסטוריה – תרגול פרק 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: one narrow column, sticky tab bar, one question card at a time */
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --ink:#1b2733; --muted:#5b6876; --line:#d5dbe1;
+  --accent:#b8741a; --accent-ink:#ffffff; --accent-soft:#f6e9d6;
+  --good:#2f7d4f; --good-soft:#e1f1e7; --bad:#b23a3a; --bad-soft:#f7e1e1;
+  --display:"Suez One","Assistant",serif; --body:"Assistant","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131a21; --surface:#1c2530; --ink:#e7ecf0; --muted:#9aa7b4; --line:#2f3b48;
+  --accent:#e0a04a; --accent-ink:#1b1206; --accent-soft:#3a2c18;
+  --good:#6cc493; --good-soft:#1d3528; --bad:#ec8686; --bad-soft:#3d2222; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131a21; --surface:#1c2530; --ink:#e7ecf0; --muted:#9aa7b4; --line:#2f3b48;
+  --accent:#e0a04a; --accent-ink:#1b1206; --accent-soft:#3a2c18;
+  --good:#6cc493; --good-soft:#1d3528; --bad:#ec8686; --bad-soft:#3d2222; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;direction:rtl}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,5vw,34px);line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;padding-block:12px;margin-top:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{font:inherit;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px;color:var(--muted);font-size:15px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.progress{flex:1 1 160px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.q{font-weight:700;font-size:19px;line-height:1.45;margin:0 0 16px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:right;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:11px 14px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt b{color:var(--muted);min-width:1.2em}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.explain{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-size:16px}
+.ref{color:var(--muted);font-size:14px;white-space:nowrap}
+.row{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:0;background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+textarea{width:100%;min-height:130px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.points{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.points label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.points input{margin-top:6px;accent-color:var(--good)}
+.flash{text-align:center;padding-block:34px}
+.flash .q{font-size:22px}
+.answer{font-family:var(--display);font-size:24px;color:var(--accent);margin-top:12px}
+.timer{font-variant-numeric:tabular-nums;font-size:40px;font-weight:700;color:var(--muted);margin:6px 0}
+.timer.low{color:var(--bad)}
+.summary{text-align:center}
+.summary .big{font-family:var(--display);font-size:46px;color:var(--accent)}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+@media (prefers-reduced-motion: reduce){.progress i{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">לאור ההיסטוריה · הכנה לחצי הגמר · 15.12.26</div>
+    <h1>פרק 1: מלחמותיה של בריטניה, 1940–1941</h1>
+    <p>מתוך ס' כהן, <i>עולם במלחמה</i>, כרך ג, יחידה 8 (עמ' 143–175)</p>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" id="t-mc" aria-selected="true">שאלות אמריקאיות</button>
+    <button role="tab" id="t-open" aria-selected="false">שאלות פתוחות</button>
+    <button role="tab" id="t-fast" aria-selected="false">סבב מהיר (גמר)</button>
+  </nav>
+
+  <section id="v-mc"></section>
+  <section id="v-open" hidden></section>
+  <section id="v-fast" hidden></section>
+
+  <p class="note">מספרי העמודים לפי הספר. אפשר לתרגל כמה פעמים: סדר השאלות והתשובות מתערבב בכל סבב.</p>
+</div>
+
+<script>
+const MC=[
+["מה הייתה הפקודה המבצעית הראשונה של צ'רצ'יל לאחר כניעת צרפת?",["להשתלט על ספינות הצי הצרפתי שלא נפלו לידי הגרמנים","להפציץ את ברלין","להעביר כוחות ליוון","לבצר את חופי דרום אנגליה"],"צ'רצ'יל חשש שהיטלר יפר את תנאי הכניעה וישתמש בספינות הצרפתיות המתקדמות נגד בריטניה באטלנטי.",143],
+["היכן שכן הבסיס הימי הצרפתי שהבריטים הפגיזו ביולי 1940?",["מרס אל־כביר שבאלג'יריה","טולון שבדרום צרפת","ברסט שבחוף האטלנטי","ביזרטה שבתוניסיה"],"הבסיס הוקם בשנות העשרים. בקרב שנמשך כחצי שעה הוטבע כמחצית הצי הצרפתי.",145],
+["מה הייתה תוצאת ההפגזה הבריטית במרס אל־כביר?",["כמחצית הצי הצרפתי הוטבע וכמעט 1,300 אנשי צוות נהרגו","הצי הצרפתי עבר לצד בריטניה","הספינות הצרפתיות נמלטו לטולון ללא פגע","הגרמנים השתלטו על שאר הצי הצרפתי"],"אחד הקרבות החד־צדדיים בתולדות הלוחמה הימית. בין הספינות שהוטבעו היו שתי אוניות מערכה מתקדמות.",146],
+["מי מבכירי משטר וישי נשבע לנקום בבריטים על \"המתקפה חסרת הכבוד\" במרס אל־כביר?",["האדמירל פרנסואה דרלן","הגנרל וויגנד","שארל דה גול","המרשל פטן"],"דרלן, סגנו של פטן, הורה לכוחות וישי באפריקה ובמזרח התיכון לשתף פעולה עם הגרמנים.",146],
+["איזה רמטכ\"ל עתידי של צה\"ל נפצע בעינו במבצע הבריטי נגד כוחות וישי בסוריה ביוני 1941?",["משה דיין","יגאל ידין","יעקב דורי","מרדכי מקלף"],"דיין, לימים הרמטכ\"ל הרביעי, איבד את עינו השמאלית במבצע זה.",146],
+["מה דרש פרנקו מהיטלר במפגש בהנדאייה (אוקטובר 1940) כתנאי להצטרפות למלחמה?",["אספקה חלופית מגרמניה ושטחים כמו מרוקו הצרפתית","הבטחה לכבוש את פורטוגל","כוחות גרמניים להגנת מדריד","השתתפות בפלישה לבריטניה"],"פרנקו ידע שהיטלר אינו יכול לעמוד בדרישות. היטלר דחה אותן, בין השאר כדי לא לסבך את יחסיו עם וישי.",148],
+["מה היה \"יום הנשר\"?",["ההתקפה הגרמנית הגדולה הראשונה על שדות התעופה בדרום אנגליה, 13 באוגוסט 1940","היום שבו החל ה\"בליץ\" על לונדון","היום שבו הושעה מבצע \"אריה ים\"","יום הניצחון של ה־RAF בקרב על בריטניה"],"גרינג הוציא פקודה להשמדת ה־RAF כבר ב־20 ביוני, אבל ההתקפה הגדולה הראשונה יצאה רק חודש וחצי אחר כך.",150],
+["איזה מהבאים אינו נמנה עם יתרונות הבריטים בקרב על בריטניה?",["ניסיון קרבי במלחמת האזרחים בספרד","מכשירי מכ\"ם להתראה מוקדמת","פיקוד מוכשר בראשות יו דאודינג","מטוסי ספיטפייר והוריקן שקל לתקן"],"הניסיון הקרבי מספרד, מפולין ומצרפת היה יתרון של הטייסים הגרמנים.",150],
+["\"שנת החסד\" 1938–1939, שבה פיתחו הבריטים את רוב יתרונותיהם האוויריים, נקנתה באמצעות:",["הסכם מינכן","ברית הפלדה","הסכם ריבנטרופ–מולוטוב","הערובה לפולין"],"הדחייה שהשיג הסכם מינכן (ספטמבר 1938) אפשרה לבנות את מערך המכ\"ם ואת צי מטוסי הקרב.",150],
+["מה הייתה מטרת המעבר הגרמני מתקיפת שדות תעופה להפצצת ערים בספטמבר 1940?",["לפגוע בכושר הייצור הבריטי ולשבור את רוח התושבים","להשמיד את הצי הבריטי בנמלים","להכין את הקרקע לפלישה מיידית","לנקום על מרס אל־כביר"],"המטרה הייתה כפולה. בפועל, \"רוח הבליץ\" רק חיזקה את הנחישות הבריטית.",153],
+["מי היה השדרן האמריקני של CBS שהרשים את ארה\"ב בשידוריו הליליים מלונדון בזמן הבליץ?",["אד מורו","ג'וזף קנדי","הארי הופקינס","ונדל וילקי"],"מורו העביר קולות מהשטח שהמחישו את רוח הקרב של תושבי לונדון.",154],
+["מה היה שם הקוד של תוכנית הפלישה הגרמנית לבריטניה, שהושעתה ב־17 בספטמבר 1940?",["אריה ים","ברברוסה","יום הנשר","מרקורי"],"היטלר הורה על השעיה \"זמנית\" של המבצע, וההשעיה לא בוטלה מעולם.",154],
+["אילו ערים בארץ ישראל הותקפו מהאוויר על ידי חיל האוויר האיטלקי ב־1940?",["חיפה ותל אביב","ירושלים ויפו","עכו וצפת","חיפה ועזה"],"חיפה הותקפה ארבע פעמים בין יולי לספטמבר 1940, ותל אביב ב־9 בספטמבר 1940.",156],
+["באילו שני קרבות ים פגעו הבריטים קשות בצי האיטלקי?",["טרנטו (נובמבר 1940) וכף מטפן (מרס 1941)","טרפלגר ואלכסנדריה","מרס אל־כביר וטרנטו","מלטה וכרתים"],"הקרבות הגבילו מאוד את יעילות הצי האיטלקי עד תום המלחמה.",157],
+["מתי ולאן שיגר היטלר את הגנרל רומל?",["בפברואר 1941 לטריפולי","בספטמבר 1940 לבנגזי","באפריל 1941 ליוון","ביוני 1941 לאלכסנדריה"],"רצף התבוסות האיטלקיות הכריע את היסוסי היטלר. רומל עמד בראש מה שנקרא בהמשך \"קורפוס אפריקה\".",157],
+["מדוע נחשבת העברת הכוחות הבריטיים ממצרים ליוון לאחת השגיאות הגדולות של צ'רצ'יל?",["הכוחות שנותרו בצפון אפריקה לא חיסלו את האיטלקים בטריפולי, וכך יכול רומל לנחות שם","היוונים סירבו לקבל את הכוחות","הכוחות טבעו בדרך","ברה\"מ הכריזה מלחמה על בריטניה בתגובה"],"צ'רצ'יל חשב שהמערכה בצפון אפריקה הסתיימה. ביוון הובסו הבריטים ופונו בחיפזון.",161],
+["מה הייתה אחת התוצאות של המערכה בכרתים (מאי 1941)?",["בגלל המחיר הכבד היטלר לא השתמש שוב בצנחנים למשימות צניחה","הבריטים השתמשו בכרתים להפצצת רומניה","הגרמנים כבשו גם את מלטה","איטליה פרשה מהמלחמה"],"זו הייתה המתקפה האווירית הגדולה והמוצלחת ביותר של גרמניה, אבל ערכה האסטרטגי היה מוגבל.",162],
+["מהי שיטת \"להקת זאבים\" של דניץ?",["הפעלת צוללות במקבצים שתוקפים יחד שיירה שזוהתה","ליווי שיירות במשחתות רבות","הטלת מוקשים בתעלת למאנש","תקיפת נמלים בצלילה לילית"],"צוללת שזיהתה שיירה דיווחה למטה, והמטה כיוון אליה את שאר הלהקה. ההתקפה התחילה לאחר רדת הלילה.",165],
+["כמה צוללות ארוכות טווח העריך דניץ שיספיקו כדי לשתק את המשק הבריטי?",["300","57","93","1,000"],"בפרוץ המלחמה היו לגרמניה רק 57 צוללות, ופחות ממחציתן ארוכות טווח. 300 צוללות לא עמדו לרשותו עד 1944.",165],
+["היכן קבע דניץ את מטה הצוללות שלו ביולי 1940?",["בנמל לוריאן שבצרפת","בקיל שבגרמניה","בברגן שבנורווגיה","בבורדו"],"לוריאן הייתה מהנקודות הקרובות ביותר בצרפת לנתיבי האטלנטי.",165],
+["מה היה שם הקוד של מבצע פיצוח האניגמה, והיכן הוא פעל?",["\"אולטרה\", בבלצ'לי פארק","\"מנהטן\", בלונדון","\"אולטרה\", בוושינגטון","\"אניגמה\", בפריז"],"שם הקוד קוצר מ־Ultra-Secret. פרטי המבצע הותרו לפרסום רק כמעט 40 שנה אחרי המלחמה.",168],
+["מה קיבלה ארה\"ב בעסקת \"משחתות תמורת בסיסים\" (ספטמבר 1940)?",["חכירה ל־99 שנה של אתרים בקריביים, בניופאונדלנד ובברמודה","זהב בריטי מקייפטאון","שליטה בצי הבריטי","מושבות בריטיות באפריקה"],"בתמורה קיבלה בריטניה משחתות ישנות ממלחמת העולם הראשונה. בספר מופיע המספר 500, אבל היסטורית היו 50 משחתות.",172],
+["באיזה משל השתמש רוזוולט ב\"שיחה ליד האח\" ב־17 בדצמבר 1940?",["שכן שמבקש לשאול צינור מים כדי לכבות שריפה בביתו","כלב בולדוג הנובח על כל מי שבדרכו","ספינה בסערה","שני אחים שנלחמים באותו אויב"],"המשל הכין את דעת הקהל לחוק \"החכר והשאל\".",172],
+["מי הגה את רעיון \"החכר והשאל\"?",["הארי הופקינס, יועצו של רוזוולט","ג'וזף קנדי","רוברט ג'קסון","ונדל וילקי"],"החוק ביקש תקציב של 7 מיליארד דולר ואושר בסנאט ב־8 במרס 1941.",172],
+["מה טען ההיסטוריון ג'ון צ'רמלי?",["שבמקום להתחבר לארה\"ב מוטב היה לבריטניה להגיע להסכם עם היטלר ולעודדו לתקוף את ברה\"מ","שצ'רצ'יל היה צריך לפלוש לצרפת כבר ב־1941","שרוזוולט רצה להציל את האימפריה הבריטית","שהקרב על בריטניה היה תבוסה בריטית"],"המחבר דוחה את הביקורת: היא מניחה דברים שלא היו ידועים בזמן אמת, ומקלה ראש בראייתו האסטרטגית של צ'רצ'יל.",173]
+];
+
+const OPEN=[
+{q:"סכמו את הרווחים וההפסדים של בריטניה מהעימות עם צרפת בשנים 1940–1942.",ref:"143–149",pts:[
+"רווח: הוסר לתמיד החשש שגרמניה תשתמש בצי הצרפתי",
+"רווח: הוקל ניהול המערכות באטלנטי ובים התיכון",
+"רווח תדמיתי: הוכחה נחישות צ'רצ'יל, שהשפיעה על פרנקו להישאר ניטרלי",
+"רווח: רוזוולט השתכנע שבריטניה תחת צ'רצ'יל לא תיכנע",
+"הפסד: רצון לנקמה בווישי. דרלן הורה לשתף פעולה עם הגרמנים באפריקה ובמזרח התיכון",
+"הפסד: נדרשה מתקפה על כוחות וישי בסוריה (יוני 1941) בזמן מחסור בעתודות"]},
+{q:"מדוע נחשב הסכם \"משחתות תמורת בסיסים\" לעסקה בלתי סימטרית? כיצד חזר הדגם הזה ב\"חוק החכר והשאל\", ומה הוא מלמד על יחסי בריטניה–ארה\"ב?",ref:"172–175",pts:[
+"בריטניה קיבלה משחתות ישנות (\"גרוטאות\") ממלחמת העולם הראשונה",
+"ארה\"ב קיבלה חכירה ל־99 שנה של אתרים אסטרטגיים בקריביים, בניופאונדלנד ובברמודה",
+"החכר והשאל: נדרשה שומה של נכסי בריטניה, ואשראי ניתן רק אחרי מיצוי עתודות המט\"ח והזהב",
+"הזהב בקייפטאון נלקח, וחברות בריטיות בארה\"ב נמכרו במחירי חיסול",
+"המשמעות: הסיוע הציל את בריטניה, אבל האיץ את העברת ההובלה מבריטניה לארה\"ב",
+"התעשייה האמריקנית נהנתה מההזמנות הבריטיות ויצאה מהשפל"]},
+{q:"הציגו את ביקורתו של ג'ון צ'רמלי על אסטרטגיית צ'רצ'יל ואת הטיעונים שמציג המחבר נגדה.",ref:"173",pts:[
+"צ'רמלי: ההתחברות לארה\"ב בלעה את חסכונות בריטניה והביאה לחיסול האימפריה",
+"צ'רמלי: מוטב היה להגיע להסכם עם היטלר, לעודדו לתקוף את ברה\"מ ולעמוד מהצד",
+"נגד: הביקורת מניחה דברים שלא היו ידועים בזמן אמת. האם היטלר היה מכבד הסכם? האם העם הבריטי היה מוותר?",
+"נגד: מה היה קורה אילו הצבא האדום היה מובס, כפי שכמעט קרה ב־1941?",
+"קיסינג'ר: צ'רצ'יל העדיף הגמוניה אמריקנית על פני הגמוניה גרמנית, כי \"יחסים מיוחדים\" עם הנאצים לא היו אפשריים",
+"רוזוולט העדיף את המשך קיום האימפריה על פני כניעתה להיטלר"]},
+{q:"דרגו את היתרונות של כל צד בקרב על בריטניה ונמקו. מדוע צ'רצ'יל תיאר את הניצחון כניצחון \"המעטים\" על \"הרבים\", ומדוע החוקרים רואים בכך הגזמה?",ref:"150–153",pts:[
+"גרמניה: שדות תעופה בצרפת הכבושה, שקיצרו את הטיסה בחצי",
+"גרמניה: ניסיון קרבי מספרד, מפולין, מנורווגיה ומצרפת",
+"גרמניה: מטוס המסרשמיט Bf-109 המהיר והמתמרן",
+"בריטניה: ספיטפייר והוריקן קלים לתיקון, מכ\"ם להתראה מוקדמת, ומערך הפיקוד של דאודינג",
+"הגזמה: הפער המספרי נסגר במהלך השנה",
+"יחס הפלות 1,389 מול 792 לטובת הבריטים, והגברת ייצור ותיקון המטוסים"]}
+];
+
+const FAST=[
+["\"שועל המדבר\"","ארווין רומל"],
+["\"שעתם היפה ביותר\": למה כינה צ'רצ'יל כך?","לסתיו ולחורף של 1940, כשבריטניה עמדה לבדה"],
+["מפקד הלופטוואפה","הרמן גרינג"],
+["ראש פיקוד מטוסי הקרב של ה־RAF","יו דאודינג"],
+["מטוס הקרב הגרמני העיקרי בקרב על בריטניה","מסרשמיט Bf-109"],
+["\"תקופת האושר\" של מפקדי הצוללות","יוני–אוקטובר 1940: מעל 270 אוניות הוטבעו"],
+["המתמטיקאי הבולט בבלצ'לי פארק","אלן טיורינג"],
+["הצוללת שנתפסה במאי 1941 עם חומרי הצופן שלה","U-110"],
+["שגריר ארה\"ב בלונדון שתמך בפיוס היטלר","ג'וזף קנדי"],
+["שגריר ברה\"מ בלונדון שדיווח על כישלון הבליץ","איוון מייסקי"],
+["יריבו של רוזוולט בבחירות 1940","ונדל וילקי (449 אלקטורים מול 82)"],
+["הדיביזיה הספרדית שלחמה לצד הגרמנים נגד הצבא האדום","דיביזיה \"אזול\" (כחול)"],
+["מתי הונף דגל צלב הקרס מעל האקרופוליס?","27 באפריל 1941"],
+["מתי אושר חוק החכר והשאל בסנאט?","8 במרס 1941"],
+["מתי הצטרפה איטליה למלחמה?","10 ביוני 1940"],
+["מתי פלש מוסוליני ליוון?","28 באוקטובר 1940"],
+["מי דן את דה גול למוות בהיעדרו?","הגנרל וויגנד"],
+["מתי ובידי מי נרצח דרלן?","24 בדצמבר 1942, בידי צעיר צרפתי מלוכני באלג'יר"],
+["התקציב שביקש רוזוולט לחוק החכר והשאל","7 מיליארד דולר"],
+["איזה דימוי אימץ רוזוולט לעצמו, ואיזה צ'רצ'יל?","רוזוולט: ספינקס. צ'רצ'יל: בולדוג"],
+["שם הסרט על טיורינג (2014)","משחק החיקוי"],
+["על מה אמר היטלר שהיה מעדיף לעקור שלוש או ארבע שיניים?","על פני שיחה נוספת עם פרנקו"],
+["בנמל זה בצרפת שוכן בסיס צוללות מוגן בבטון (איור 16)","סנט נזר"],
+["כמה אוניות סוחר היו לבריטניה בפרוץ המלחמה?","כמעט 7,000: צי הסוחר הגדול בעולם"]
+];
+
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const letters=["א","ב","ג","ד"];
+
+/* tabs */
+const tabs={"t-mc":"v-mc","t-open":"v-open","t-fast":"v-fast"};
+Object.keys(tabs).forEach(id=>$("#"+id).addEventListener("click",()=>{
+  Object.entries(tabs).forEach(([t,v])=>{$("#"+t).setAttribute("aria-selected",t===id);$("#"+v).hidden=t!==id});
+  stopTimer();
+}));
+
+/* multiple choice */
+let mc;
+function startMC(onlyWrong){
+  const pool=onlyWrong&&mc&&mc.wrong.length?mc.wrong:MC.map((_,i)=>i);
+  mc={order:shuffle(pool),i:0,score:0,wrong:[],answered:false};renderMC();
+}
+function renderMC(){
+  const v=$("#v-mc");
+  if(mc.i>=mc.order.length){
+    const n=mc.order.length,p=Math.round(mc.score/n*100);
+    v.innerHTML=`<div class="bar"><span>סיום הסבב</span></div><div class="card summary"><div class="big">${mc.score}/${n}</div><p>${p>=85?"מצוין! מוכנות לחצי הגמר.":p>=65?"טוב. כדאי לחזור על הטעויות.":"כדאי לקרוא שוב את הפרק ולנסות שוב."}</p><div class="row" style="justify-content:center"><button class="btn" id="mc-again">סבב חדש</button>${mc.wrong.length?`<button class="btn ghost" id="mc-wrong">רק השאלות שטעיתי בהן (${mc.wrong.length})</button>`:""}</div></div>`;
+    $("#mc-again").onclick=()=>startMC(false);
+    if(mc.wrong.length) $("#mc-wrong").onclick=()=>startMC(true);
+    return;
+  }
+  const qi=mc.order[mc.i],[q,opts,ex,pg]=MC[qi];
+  const shown=shuffle(opts.map((t,k)=>({t,ok:k===0})));
+  v.innerHTML=`<div class="bar"><span>שאלה ${mc.i+1} מתוך ${mc.order.length}</span><div class="progress"><i style="width:${mc.i/mc.order.length*100}%"></i></div><span>נכונות: ${mc.score}</span></div>
+  <div class="card"><p class="q">${esc(q)}</p><div class="opts">${shown.map((o,k)=>`<button class="opt" data-ok="${o.ok}"><b>${letters[k]}.</b><span>${esc(o.t)}</span></button>`).join("")}</div>
+  <div id="mc-ex"></div><div class="row"><span></span><button class="btn" id="mc-next" disabled>לשאלה הבאה</button></div></div>`;
+  v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.ok==="true";
+    v.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.ok==="true")x.classList.add("right")});
+    if(ok)mc.score++;else{b.classList.add("wrong");mc.wrong.push(qi)}
+    $("#mc-ex").innerHTML=`<div class="explain"><b>${ok?"נכון!":"לא נכון."}</b> ${esc(ex)} <span class="ref">(עמ' ${pg})</span></div>`;
+    const n=$("#mc-next");n.disabled=false;n.focus();
+  });
+  $("#mc-next").onclick=()=>{mc.i++;renderMC()};
+}
+
+/* open questions */
+let oi=0;
+function renderOpen(){
+  const o=OPEN[oi],v=$("#v-open");
+  v.innerHTML=`<div class="bar"><span>שאלה פתוחה ${oi+1} מתוך ${OPEN.length}</span><span class="ref">עמ' ${o.ref}</span></div>
+  <div class="card"><p class="q">${esc(o.q)}</p>
+  <label for="open-ans-${oi}" class="ref">כתבו תשובה (אפשר גם בעל פה), ואז בדקו מול נקודות המפתח:</label>
+  <textarea id="open-ans-${oi}" aria-label="תשובה"></textarea>
+  <div id="open-key"></div>
+  <div class="row"><button class="btn ghost" id="o-prev" ${oi===0?"disabled":""}>הקודמת</button><button class="btn" id="o-show">הציגו נקודות מפתח</button><button class="btn ghost" id="o-next" ${oi===OPEN.length-1?"disabled":""}>הבאה</button></div></div>`;
+  $("#o-show").onclick=()=>{
+    $("#open-key").innerHTML=`<div class="explain"><b>נקודות שתשובה מלאה צריכה לכלול:</b> (סמנו מה כתבתן)<ul class="points">${o.pts.map((p,k)=>`<li><label><input type="checkbox" id="pt-${oi}-${k}"><span>${esc(p)}</span></label></li>`).join("")}</ul><div class="ref" id="pt-count"></div></div>`;
+    const upd=()=>{const c=$("#open-key").querySelectorAll("input:checked").length;$("#pt-count").textContent=`כיסיתן ${c} מתוך ${o.pts.length} נקודות`};
+    $("#open-key").querySelectorAll("input").forEach(i=>i.onchange=upd);upd();
+    $("#o-show").disabled=true;
+  };
+  $("#o-prev").onclick=()=>{oi--;renderOpen()};
+  $("#o-next").onclick=()=>{oi++;renderOpen()};
+}
+
+/* rapid round */
+let fs,tId=null;
+function stopTimer(){if(tId){clearInterval(tId);tId=null}}
+function startFast(){fs={order:shuffle(FAST.map((_,i)=>i)),i:0,knew:0};renderFast()}
+function renderFast(){
+  stopTimer();const v=$("#v-fast");
+  if(fs.i>=fs.order.length){
+    v.innerHTML=`<div class="bar"><span>סוף הסבב המהיר</span></div><div class="card summary"><div class="big">${fs.knew}/${fs.order.length}</div><p>תשובות שידעתן בזמן</p><div class="row" style="justify-content:center"><button class="btn" id="f-again">סבב חדש</button></div></div>`;
+    $("#f-again").onclick=startFast;return;
+  }
+  const [q,a]=FAST[fs.order[fs.i]];
+  v.innerHTML=`<div class="bar"><span>${fs.i+1} מתוך ${fs.order.length}</span><div class="progress"><i style="width:${fs.i/fs.order.length*100}%"></i></div><span>ידעתן: ${fs.knew}</span></div>
+  <div class="card flash"><div class="timer" id="f-t">10</div><p class="q">${esc(q)}</p><div id="f-a"></div>
+  <div class="row" style="justify-content:center" id="f-ctl"><button class="btn" id="f-show">הצגת תשובה</button></div></div>`;
+  let s=10;tId=setInterval(()=>{s--;const t=$("#f-t");if(!t){stopTimer();return}t.textContent=Math.max(s,0);if(s<=3)t.classList.add("low");if(s<=0){stopTimer();reveal()}},1000);
+  function reveal(){stopTimer();$("#f-a").innerHTML=`<div class="answer">${esc(a)}</div>`;
+    $("#f-ctl").innerHTML=`<button class="btn" id="f-yes">ידענו ✓</button><button class="btn ghost" id="f-no">לא ידענו</button>`;
+    $("#f-yes").onclick=()=>{fs.knew++;fs.i++;renderFast()};$("#f-no").onclick=()=>{fs.i++;renderFast()};$("#f-yes").focus()}
+  $("#f-show").onclick=reveal;
+}
+
+startMC(false);renderOpen();startFast();stopTimer();
+$("#t-fast").addEventListener("click",()=>{if(fs.i<fs.order.length)renderFast()});
+</script>
+
+</body>
+</html>
